@@ -1,0 +1,26 @@
+# Render "Blueprint". Create it from the Render dashboard: New > Blueprint > pick this repository.
+services:
+  - type: web
+    name: unfazed-api
+    runtime: node
+    rootDir: unfazed-backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false          # paste your MongoDB Atlas connection string in the dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false          # your Vercel URL, e.g. https://unfazed.vercel.app (no trailing slash)
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: ALLOW_DEMO_PAYMENTS
+        value: "false"

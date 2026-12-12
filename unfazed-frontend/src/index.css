@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-pine-950: #0c2320;
+  --color-pine-900: #12312d;
+  --color-pine-800: #1a4540;
+  --color-pine-700: #1f5a50;
+  --color-moss-500: #4f8a78;
+  --color-moss-300: #9cc2b5;
+  --color-mist-50: #f6f9f8;
+  --color-mist-100: #eaf1ee;
+  --color-mist-200: #d8e3df;
+  --color-mist-400: #9db0aa;
+  --color-ink: #1b2422;
+  --color-slate-soft: #55645f;
+  --color-marigold-300: #f7d58c;
+  --color-marigold-400: #f2b84b;
+  --color-marigold-500: #e29f26;
+  --color-danger: #b3412f;
+  --color-danger-soft: #fbeae6;
+  --color-success-soft: #e3f3ea;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-mist-50);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+:focus-visible { outline: 3px solid var(--color-marigold-400); outline-offset: 2px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner { animation: spin 0.8s linear infinite; }
+
+/* Rich text shown in notes (editor and viewer) */
+.note-content h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--color-pine-900); margin: 1rem 0 0.25rem; }
+.note-content p { margin: 0.35rem 0; }
+.note-content ul { list-style: disc; padding-left: 1.4rem; margin: 0.4rem 0; }
+.note-content ol { list-style: decimal; padding-left: 1.4rem; margin: 0.4rem 0; }
+.note-content blockquote { border-left: 3px solid var(--color-moss-300); padding-left: 0.8rem; color: var(--color-slate-soft); margin: 0.5rem 0; }
+.note-content p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--color-mist-400); float: left; height: 0; pointer-events: none; }
